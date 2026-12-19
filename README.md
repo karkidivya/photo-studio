@@ -10,6 +10,13 @@ npm run dev        # http://localhost:3010
 npm run build && npm start
 ```
 
+## Deploy (Cloudflare Workers, same as nepal-shop)
+
+```bash
+npm run cf:preview   # build and run on the Workers runtime locally
+npm run cf:deploy    # build and deploy to https://sagar-studio.karkidivya5.workers.dev
+```
+
 ## Where things live
 
 - `src/lib/site.ts`: studio name, phone, WhatsApp number, address, TikTok. **Replace the sample phone/address and set `whatsapp`** (digits with country code, e.g. `9779812345678`). Once it's set, the contact form opens WhatsApp with the enquiry already typed in.

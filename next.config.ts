@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
   // Lets phones on the same Wi-Fi open the dev server (npm run dev).
   allowedDevOrigins: ["192.168.1.68", "192.168.*.*"],
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
