@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagar Art & Digital Studio</title>
+<meta name="claude:search" content="A classic, premium website for a photo studio that shoots weddings, frames photos, wholesales picture frames and runs a film production house. Visitors read about wedding coverage, try frame styles, mats and sizes in a live frame previewer, ask for wholesale prices and send an enquiry. Deep wine and antique gold with an illustrated gilded frame around a wedding scene, like a boutique studio homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--wine:#3b0f1c;--wine2:#5a1a2c;--deep:#1c070d;--gold:#c8a04a;--gold2:#ecd28e;
+--bg:light-dark(#ffffff,#160a0e);--ink:light-dark(#241519,#f3e9e5);--mute:light-dark(#6d575c,#bfaaad);
+--line:light-dark(#ecdfdc,#3a232a);--panel:light-dark(#f7f1ef,#22111a);--acc:light-dark(#7a1a2e,#e2bf6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,5.2vw,58px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.wine{background:var(--wine);color:#f6ece6}
+.deep{background:var(--deep);color:#f3e7e2}
+.panel{background:var(--panel)}
+.wine p,.deep p{color:#e3d1cc}
+.lead{font-size:18.5px}
+.kick{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:var(--gold2);margin-bottom:.3em}
+.panel .kick,.plain .kick{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--gold);background:var(--gold);color:#2a0c15;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:inherit}
+.btn.ghost:hover{background:rgba(200,160,74,.15)}
+.panel .btn.ghost,.plain .btn.ghost{border-color:var(--acc);color:var(--acc)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:#f6ece6;border-bottom:1px solid rgba(200,160,74,.35)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand b{font:600 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
+.brand small{display:block;font-size:13px;color:var(--gold2)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:12px 12px;font-size:15.5px;color:#ead9d3}
+.links a:hover{color:var(--gold2)}
+.links a.cta{color:var(--gold2);border:1px solid rgba(200,160,74,.6);border-radius:2px;margin-left:6px}
+@media(max-width:760px){nav .in{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}.brand small{display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{color:#fff7ef}
+.hero .row{margin-top:28px}
+.hero .tt{margin-top:22px;font-size:15px;color:#d8c2bc}
+.hero .tt a{color:var(--gold2)}
+.art{max-width:520px;width:100%;justify-self:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{max-width:380px}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc a{background:var(--bg);padding:28px 24px 30px;text-decoration:none;display:block}
+.svc a:hover{background:var(--panel)}
+.svc svg{width:44px;height:44px;margin-bottom:16px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:25px;margin-bottom:.3em}
+.svc p{color:var(--mute);margin:0;font-size:15.5px}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+/* two column */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0;margin:0 0 1.4em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.list li{padding:11px 0;border-bottom:1px solid var(--line)}
+.list li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:12px;vertical-align:2px}
+.wine .list li,.deep .list li{border-color:rgba(236,210,142,.18)}
+@media(max-width:480px){.list{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;position:relative}
+.steps div{padding:30px 18px 0 0;position:relative;border-top:1px solid var(--gold)}
+.steps div::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;background:var(--gold);transform:rotate(45deg)}
+.steps b{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute)}
+.wine .steps span,.deep .steps span{color:#d8c2bc}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+/* frames */
+.fr{display:inline-block;padding:22px;border-radius:1px;transition:padding .25s,background .25s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 14px rgba(0,0,0,.35),0 22px 40px -12px rgba(0,0,0,.55)}
+.mat{padding:0;background:#fbfaf7;transition:padding .25s,background .25s;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ph{box-shadow:0 0 0 1px rgba(0,0,0,.25),inset 0 0 6px rgba(0,0,0,.3);overflow:hidden}
+.ph svg{width:100%;height:100%}
+.stage{background:light-dark(#efe7e3,#2b1720);display:grid;place-items:center;padding:clamp(24px,4vw,48px);min-height:520px;border:1px solid var(--line)}
+#fr{width:62%;transition:width .3s}
+.cap{margin-top:14px;font-size:15px;color:var(--mute)}
+.ctl h3{font-size:21px;margin:26px 0 12px;font-family:Jost,sans-serif;font-weight:500}
+.ctl h3:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:6px 14px 6px 6px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;font:15px Jost,sans-serif;cursor:pointer}
+.opt.t{padding:6px 14px}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.sw{width:32px;height:32px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.sw.mt{border-radius:50%}
+.ctl .btn{margin-top:28px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* wholesale */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:36px 0 0}
+.who div{border-top:1px solid rgba(236,210,142,.4);padding-top:18px}
+.who b{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px;color:#fff3ea}
+.who span{color:#dcc7c1;font-size:15.5px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+
+/* production */
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.reel div{background:#2a0d16;border:1px solid #47202b;padding:0 0 20px}
+.reel i{display:block;height:14px;background:repeating-linear-gradient(90deg,#140509 0 8px,transparent 8px 22px) 6px 3px/100% 8px no-repeat,#0f0407;margin-bottom:18px}
+.reel b,.reel span{display:block;padding:0 18px}
+.reel b{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin-bottom:6px}
+.reel span{font-size:15px;color:#d6c1bb}
+@media(max-width:900px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.reel{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+label.w{grid-column:1/-1}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid light-dark(#d9c9c5,#4a2d36);border-radius:2px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:0;margin:24px 0}
+.facts div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:15px}
+.facts dd{margin:0}
+.facts a{color:var(--acc)}
+#done{display:none;grid-column:1/-1;background:var(--panel);border:1px solid var(--line);padding:18px}
+#done.on{display:block}
+#done pre{white-space:pre-wrap;font:15px/1.5 Jost,sans-serif;margin:10px 0 14px}
+.small{font-size:13.5px;color:var(--mute)}
+
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .links{margin:0}
+footer p{margin:0;font-size:14px;color:#cbb3ad}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe0ad"/><stop offset=".45" stop-color="#f3a473"/><stop offset="1" stop-color="#b9485d"/></linearGradient>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fff8e2"/><stop offset=".55" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd49a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5a1e"/><stop offset=".25" stop-color="#efd38a"/><stop offset=".5" stop-color="#a47b2e"/><stop offset=".75" stop-color="#f5e3a8"/><stop offset="1" stop-color="#7d5c1d"/></linearGradient>
+  <linearGradient id="goldR" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6e4f17"/><stop offset=".35" stop-color="#e2c274"/><stop offset=".7" stop-color="#9a722a"/><stop offset="1" stop-color="#f0dc9c"/></linearGradient>
+  <symbol id="scene" viewBox="0 0 360 480">
+   <rect width="360" height="480" fill="url(#sky)"/>
+   <circle cx="180" cy="270" r="130" fill="url(#sun)"/>
+   <circle cx="180" cy="270" r="46" fill="#fff5d8"/>
+   <path d="M0 340Q90 296 180 326T360 312V480H0Z" fill="#d9806f" opacity=".7"/>
+   <path d="M0 378Q120 344 224 372T360 360V480H0Z" fill="#a03d50"/>
+   <rect y="425" width="360" height="55" fill="#4a1222"/>
+   <path d="M28 150Q180 58 332 150V166Q180 76 28 166Z" fill="#3b0f1c"/>
+   <rect x="36" y="150" width="13" height="280" fill="#3b0f1c"/><rect x="311" y="150" width="13" height="280" fill="#3b0f1c"/>
+   <path d="M42 168Q111 226 180 166Q249 226 318 168" fill="none" stroke="#f0a020" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 11"/>
+   <path d="M42 168Q111 226 180 166Q249 226 318 168" fill="none" stroke="#f7c948" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 11" stroke-dashoffset="5.5"/>
+   <g fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 10">
+    <path d="M70 186V246M100 197V262M260 197V262M290 186V246" stroke="#f0a020"/>
+    <path d="M85 194V232M275 194V232" stroke="#f7c948"/>
+   </g>
+   <path d="M128 430L133 334Q150 318 167 334L172 430Z" fill="#2a0a14"/>
+   <circle cx="150" cy="306" r="13" fill="#2a0a14"/>
+   <path d="M135 301Q150 280 165 301Q150 296 135 301Z" fill="#c8a04a"/>
+   <path d="M157 287Q166 272 160 262" fill="none" stroke="#c8a04a" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M182 430Q198 366 208 345H220Q232 366 250 430Z" fill="#6e1729"/>
+   <path d="M184 424Q216 432 248 424" fill="none" stroke="#e7c473" stroke-width="3"/>
+   <path d="M205 346L208 320Q214 313 220 320L223 346Z" fill="#2a0a14"/>
+   <circle cx="214" cy="307" r="12" fill="#2a0a14"/>
+   <path d="M199 304Q213 286 229 302Q248 362 254 428H240Q230 364 223 316Q213 310 199 304Z" fill="#e6b85c" opacity=".6"/>
+   <path d="M166 352Q186 362 207 350" fill="none" stroke="#2a0a14" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#f39a2b"><ellipse cx="96" cy="300" rx="4" ry="2.2" transform="rotate(30 96 300)"/><ellipse cx="262" cy="282" rx="4" ry="2.2" transform="rotate(-20 262 282)"/><ellipse cx="236" cy="236" rx="3.4" ry="2" transform="rotate(50 236 236)"/><ellipse cx="122" cy="250" rx="3.4" ry="2" transform="rotate(-40 122 250)"/><ellipse cx="292" cy="330" rx="4" ry="2.2" transform="rotate(10 292 330)"/></g>
+   <g fill="#2e0b16"><circle cx="20" cy="470" r="34"/><circle cx="64" cy="482" r="28"/><circle cx="340" cy="468" r="36"/><circle cx="298" cy="484" r="26"/></g>
+   <g fill="#f0a020"><circle cx="18" cy="446" r="4"/><circle cx="44" cy="462" r="3.5"/><circle cx="330" cy="440" r="4"/><circle cx="350" cy="458" r="3.5"/><circle cx="306" cy="462" r="3"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="#top" aria-label="Sagar Art & Digital Studio, home">
+   <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1.5" y="1.5" width="35" height="35" fill="none" stroke="#c8a04a" stroke-width="3"/><rect x="7" y="7" width="24" height="24" fill="none" stroke="#c8a04a" stroke-width="1"/><text x="19" y="25.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="18" font-weight="600" fill="#ecd28e">S</text></svg>
+   <span><b>Sagar Art &amp; Digital Studio</b><small>Photography · Frames · Films</small></span>
+  </a>
+  <div class="links">
+   <a href="#weddings">Weddings</a><a href="#frames">Frames</a><a href="#wholesale">Wholesale</a><a href="#production">Production</a><a class="cta" href="#contact">Enquire</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band wine hero" id="top">
+ <div class="in">
+  <div>
+   <p class="kick">Sagar Art &amp; Digital Studio</p>
+   <h1>Wedding photography, fine frames and film production</h1>
+   <p class="lead">We photograph your wedding, print and frame the pictures by hand, supply frames wholesale to shops and studios, and produce films, from wedding highlights to music videos.</p>
+   <div class="row">
+    <a class="btn" href="#contact" data-type="Wedding photography">Book a wedding shoot</a>
+    <a class="btn ghost" href="#wholesale">Wholesale frames</a>
+   </div>
+   <p class="tt">See our latest work on TikTok: <a href="https://www.tiktok.com/@sagarart694" target="_blank" rel="noopener">@sagarart694</a></p>
+  </div>
+  <svg class="art" viewBox="0 0 560 680" role="img" aria-label="A carved gold frame holding a picture of a bride and groom under a marigold mandap at sunset">
+   <rect x="44" y="50" width="520" height="630" fill="#12040a" opacity=".45"/>
+   <rect x="20" y="20" width="520" height="640" fill="url(#gold)"/>
+   <rect x="30" y="30" width="500" height="620" fill="none" stroke="#5e4416" stroke-width="2"/>
+   <rect x="40" y="40" width="480" height="600" fill="none" stroke="#f5e3a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 10"/>
+   <rect x="50" y="50" width="460" height="580" fill="url(#goldR)"/>
+   <rect x="58" y="58" width="444" height="564" fill="none" stroke="#5e4416" stroke-width="2"/>
+   <g fill="#f3dc95" stroke="#6b4c17" stroke-width="1.5">
+    <g id="orn"><path d="M20 20h62q-20 6-26 26-6 18-24 22Q22 70 20 82Z"/><circle cx="40" cy="40" r="9"/><circle cx="40" cy="40" r="3.5" fill="#8c6a28"/></g>
+    <use href="#orn" transform="matrix(-1 0 0 1 560 0)"/>
+    <use href="#orn" transform="matrix(1 0 0 -1 0 680)"/>
+    <use href="#orn" transform="matrix(-1 0 0 -1 560 680)"/>
+   </g>
+   <path d="M250 20q30 16 60 0q-6 14-30 18q-24-4-30-18Z" fill="#f3dc95" stroke="#6b4c17" stroke-width="1.5"/>
+   <rect x="64" y="64" width="432" height="552" fill="#fbf7f0"/>
+   <rect x="98" y="98" width="364" height="484" fill="#e6dccb"/>
+   <svg x="100" y="100" width="360" height="480" viewBox="0 0 360 480"><use href="#scene"/></svg>
+   <path d="M64 64h432v552H64Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+  </svg>
+ </div>
+</header>
+
+<section class="band plain" aria-label="What we do">
+ <div class="in svc">
+  <a href="#weddings"><svg viewBox="0 0 44 44"><rect x="4" y="12" width="36" height="25" rx="3"/><path d="M15 12l3-5h8l3 5"/><circle cx="22" cy="24.5" r="7.5"/><circle cx="22" cy="24.5" r="3"/></svg><h3>Wedding photography</h3><p>Full-day coverage of every ceremony, with edited photos, albums and portraits.</p></a>
+  <a href="#frames"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34"/><rect x="11" y="11" width="22" height="22"/><path d="M11 29l6-7 5 5 4-4 7 8"/></svg><h3>Photo framing</h3><p>Bring your photos or let us print them, then choose a moulding, mat and size.</p></a>
+  <a href="#wholesale"><svg viewBox="0 0 44 44"><rect x="12" y="4" width="26" height="22"/><rect x="8" y="10" width="26" height="22"/><rect x="4" y="16" width="26" height="22"/></svg><h3>Frame wholesale</h3><p>Ready-made frames and moulding in bulk for shops, studios and businesses.</p></a>
+  <a href="#production"><svg viewBox="0 0 44 44"><rect x="5" y="17" width="34" height="22" rx="2"/><path d="M5 17l32-9 1 5-32 9M13 15l5 6M22 12l5 6M31 10l5 5"/></svg><h3>Production house</h3><p>Wedding films, music videos, brand films and short reels, shot and edited in-house.</p></a>
+ </div>
+</section>
+
+<section class="band panel" id="weddings">
+ <div class="in two">
+  <div>
+   <p class="kick">Weddings</p>
+   <h2>Every ritual, every guest, every glance, photographed with care</h2>
+   <p class="lead">From the pre-wedding shoot to the last dance at the reception, our photographers and videographers cover the whole celebration. Afterwards we edit, print, bind and frame in our own studio, so your pictures come home ready to hang.</p>
+   <h3>Events we cover</h3>
+   <ul class="list">
+    <li>Pre-wedding shoot</li><li>Engagement</li><li>Mehendi and haldi</li><li>Wedding ceremony</li><li>Reception</li><li>Family portraits</li>
+   </ul>
+   <h3>What you receive</h3>
+   <ul class="list">
+    <li>Edited high-resolution photos</li><li>Printed wedding album</li><li>Framed portraits</li><li>Cinematic highlight film</li>
+   </ul>
+   <div class="row"><a class="btn ghost" href="#contact" data-type="Wedding photography">Check your date</a></div>
+  </div>
+  <div style="display:grid;place-items:center">
+   <div class="fr" style="width:min(100%,400px);padding:26px;background:repeating-linear-gradient(90deg,#5b3a22 0 3px,#6d4628 3px 7px,#4e311c 7px 9px)">
+    <div class="mat" style="padding:9%"><div class="ph" style="aspect-ratio:3/4"><svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Framed wedding portrait"><use href="#scene"/></svg></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="in steps">
+  <div><b>Meet and plan</b><span>Your dates, venues, rituals and the shots that matter to your family.</span></div>
+  <div><b>The wedding days</b><span>Photo and video teams at every event you book.</span></div>
+  <div><b>Edit and select</b><span>Colour-graded photos; you pick favourites for the album.</span></div>
+  <div><b>Album and frames</b><span>Printed, bound and framed in our studio, ready to collect.</span></div>
+ </div>
+</section>
+
+<section class="band plain" id="frames">
+ <div class="in">
+  <p class="kick">Frames</p>
+  <h2>Choose your frame and see it before we make it</h2>
+  <p class="lead">Pick a moulding, a mat and a size. We print your photo, cut the mat and assemble the frame by hand in our workshop.</p>
+ </div>
+ <div class="in two" style="margin-top:32px;align-items:stretch">
+  <div class="stage">
+   <div style="width:100%;display:grid;place-items:center">
+    <div id="fr" class="fr"><div id="mat" class="mat"><div id="ph" class="ph" style="aspect-ratio:4/5"><svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Preview of your framed photo"><use href="#scene"/></svg></div></div></div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="ctl">
+   <h3>Moulding</h3><div class="opts" id="o-m"></div>
+   <h3>Mat</h3><div class="opts" id="o-t"></div>
+   <h3>Size in inches</h3><div class="opts" id="o-s"></div>
+   <h3>Orientation</h3><div class="opts" id="o-o"></div>
+   <button class="btn" id="q" type="button">Ask for a price on this frame</button>
+   <p class="note">Colours on screen are a guide; see real samples at the studio. Custom sizes are cut to order.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band wine" id="wholesale">
+ <div class="in two">
+  <div>
+   <p class="kick">Wholesale</p>
+   <h2>Frames in bulk for shops, studios and businesses</h2>
+   <p class="lead">We supply ready-made photo frames in standard sizes, moulding by the length, and custom-cut frames for larger orders. Tell us the styles, sizes and quantities you need and we will send a wholesale quote.</p>
+   <div class="row" style="margin-top:24px"><a class="btn" href="#contact" data-type="Wholesale frames">Request wholesale prices</a></div>
+  </div>
+  <div>
+   <h3 style="color:#fff3ea">What we supply</h3>
+   <ul class="list">
+    <li>Ready-made photo frames</li><li>Moulding by the length</li><li>Custom-cut frames</li><li>Collage and family frames</li><li>Certificate frames</li><li>Wall and table frames</li>
+   </ul>
+  </div>
+ </div>
+ <div class="in who">
+  <div><b>Retail and gift shops</b><span>Stock popular sizes and finishes, restocked on request.</span></div>
+  <div><b>Photo studios</b><span>Frames for your clients' portraits, matched to your own sizes.</span></div>
+  <div><b>Schools, offices and events</b><span>Certificate and award frames in one consistent style.</span></div>
+ </div>
+</section>
+
+<section class="band deep" id="production">
+ <div class="in two">
+  <div>
+   <p class="kick">Production house</p>
+   <h2>Films and video, from idea to final cut</h2>
+   <p class="lead">Our production team plans, shoots and edits video for couples, musicians, brands and creators, with cameras, lighting and editing all in-house.</p>
+  </div>
+  <div class="steps" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px">
+   <div><b>Idea</b><span>Concept, script and shot list.</span></div>
+   <div><b>Shoot</b><span>Crew, cameras and lights on location or in studio.</span></div>
+   <div><b>Edit</b><span>Cut, colour grade, music and titles.</span></div>
+   <div><b>Deliver</b><span>Files sized for TV, YouTube, TikTok and Reels.</span></div>
+  </div>
+ </div>
+ <div class="in reel">
+  <div><i></i><b>Wedding films</b><span>Highlights and full-length films of your celebration.</span></div>
+  <div><i></i><b>Music videos</b><span>Story-led videos for artists and labels.</span></div>
+  <div><i></i><b>Brand films and ads</b><span>Commercials and product videos for businesses.</span></div>
+  <div><i></i><b>Short reels</b><span>Vertical video for TikTok, Reels and Shorts.</span></div>
+ </div>
+ <div class="in row" style="margin-top:36px">
+  <a class="btn" href="#contact" data-type="Production project">Start a project</a>
+  <a class="btn ghost" href="https://www.tiktok.com/@sagarart694" target="_blank" rel="noopener">Watch on TikTok</a>
+ </div>
+</section>
+
+<section class="band panel" id="contact">
+ <div class="in two">
+  <div>
+   <p class="kick">Contact</p>
+   <h2>Tell us about your wedding, frames or film</h2>
+   <p>Fill in the form and we will prepare your enquiry, or call, message or visit the studio.</p>
+   <dl class="facts">
+    <div><dt>Studio</dt><dd>Sagar Art &amp; Digital Studio</dd></div>
+    <!-- Replace the sample phone and address below with the studio's own -->
+    <div><dt>Phone</dt><dd><a href="tel:+15555550142">+1 555 555 0142</a></dd></div>
+    <div><dt>Address</dt><dd>Main Road, City Centre</dd></div>
+    <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@sagarart694" target="_blank" rel="noopener">@sagarart694</a></dd></div>
+   </dl>
+   <p class="small">Sample phone and address shown; replace them with the studio's own.</p>
+  </div>
+  <form id="f" novalidate>
+   <label>Your name<input id="f-n" required autocomplete="name"></label>
+   <label>Phone or WhatsApp<input id="f-p" type="tel" required autocomplete="tel"></label>
+   <label>Enquiry
+    <select id="f-t"><option>Wedding photography</option><option>Photo framing</option><option>Wholesale frames</option><option>Production project</option></select>
+   </label>
+   <label>Event or delivery date<input id="f-d" type="date"></label>
+   <label class="w">Details<textarea id="f-m" placeholder="Venue and events, frame sizes and quantities, or your project idea"></textarea></label>
+   <button class="btn" type="submit">Prepare my enquiry</button>
+   <div id="done" role="status">
+    <b>Your enquiry is ready.</b> Copy it and send it to us by WhatsApp, phone message or TikTok.
+    <pre id="msg"></pre>
+    <button class="btn ghost" type="button" id="cp">Copy enquiry</button>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band wine" style="padding-block:36px">
+ <div class="in">
+  <a class="brand" href="#top"><span><b>Sagar Art &amp; Digital Studio</b><small>Photography · Frames · Films</small></span></a>
+  <div class="links"><a href="#weddings">Weddings</a><a href="#frames">Frames</a><a href="#wholesale">Wholesale</a><a href="#production">Production</a><a href="https://www.tiktok.com/@sagarart694" target="_blank" rel="noopener">TikTok</a></div>
+  <p>© 2026 Sagar Art &amp; Digital Studio</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const M=[
+ {id:'gold',n:'Royal gold',w:26,bg:'repeating-linear-gradient(45deg,rgba(90,60,10,.18) 0 2px,transparent 2px 6px),linear-gradient(135deg,#7a5a1e,#efd38a 28%,#a47b2e 50%,#f5e3a8 72%,#7d5c1d)'},
+ {id:'bronze',n:'Antique bronze',w:24,bg:'linear-gradient(135deg,#3e2a19,#a3804f 30%,#5e4126 55%,#b89565 78%,#3a2716)'},
+ {id:'walnut',n:'Walnut',w:22,bg:'repeating-linear-gradient(90deg,#5b3a22 0 3px,#6d4628 3px 7px,#4e311c 7px 9px)'},
+ {id:'black',n:'Matte black',w:16,bg:'linear-gradient(135deg,#0f0f0f,#2e2e2e 50%,#0b0b0b)'},
+ {id:'white',n:'Gallery white',w:16,bg:'linear-gradient(135deg,#dedad3,#fbfaf7 45%,#e6e2db)'},
+ {id:'silver',n:'Silver leaf',w:22,bg:'repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 2px,transparent 2px 6px),linear-gradient(135deg,#7d8087,#eef0f2 30%,#9a9da3 52%,#f7f8f9 74%,#71747a)'}];
+const T=[{id:'none',n:'No mat',c:''},{id:'white',n:'White',c:'#fbfaf7'},{id:'ivory',n:'Ivory',c:'#ece2cc'},{id:'black',n:'Black',c:'#161214'},{id:'wine',n:'Wine',c:'#5a1a2c'}];
+const S=[[4,6],[5,7],[8,10],[8,12],[12,18],[16,20],[20,30],[24,36]];
+const O=[{id:'p',n:'Portrait'},{id:'l',n:'Landscape'}];
+let st={m:'gold',t:'white',s:2,o:'p'};
+
+const btns=(el,arr,key,sw)=>{$(el).innerHTML=arr.map((x,i)=>{const v=key==='s'?i:x.id;const lab=key==='s'?x[0]+' × '+x[1]:x.n;
+ return `<button type="button" class="opt${sw?'':' t'}" data-k="${key}" data-v="${v}">${sw?sw(x):''}${lab}</button>`}).join('')};
+btns('o-m',M,'m',x=>`<span class="sw" style="background:${x.bg}"></span>`);
+btns('o-t',T,'t',x=>`<span class="sw mt" style="background:${x.c||'transparent'};${x.c?'':'border:1px dashed currentColor'}"></span>`);
+btns('o-s',S,'s');
+btns('o-o',O,'o');
+
+const cur=()=>{const m=M.find(x=>x.id===st.m),t=T.find(x=>x.id===st.t),s=S[st.s];return{m,t,s}};
+const label=()=>{const{m,t,s}=cur();return `${m.n} frame, ${t.id==='none'?'no mat':t.n.toLowerCase()+' mat'}, ${s[0]} × ${s[1]} in, ${st.o==='p'?'portrait':'landscape'}`};
+function draw(){
+ const{m,t,s}=cur();
+ const fr=$('fr');fr.style.background=m.bg;fr.style.padding=m.w+'px';
+ $('mat').style.padding=t.c?'10%':'0';$('mat').style.background=t.c||'transparent';
+ $('ph').style.aspectRatio=st.o==='p'?s[0]+'/'+s[1]:s[1]+'/'+s[0];
+ const big=Math.max(s[0],s[1])/36;fr.style.width=(st.o==='p'?38+44*big:52+46*big)+'%';
+ $('cap').textContent=label();
+ document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(st[b.dataset.k]))));
+}
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const k=b.dataset.k;st[k]=k==='s'?+b.dataset.v:b.dataset.v;draw()});
+
+const go=(type,msg)=>{$('f-t').value=type;if(msg)$('f-m').value=msg;$('contact').scrollIntoView();setTimeout(()=>$('f-n').focus({preventScroll:true}),400)};
+$('q').addEventListener('click',()=>go('Photo framing','I would like a price for: '+label()+'. Quantity: 1.'));
+document.querySelectorAll('a[data-type]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.type)}));
+
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('f-n').value.trim(),p=$('f-p').value.trim();
+ if(!n||!p){(n?$('f-p'):$('f-n')).focus();$('f-n').reportValidity?.();return}
+ const d=$('f-d').value;
+ const lines=['Hello Sagar Art & Digital Studio,','','Enquiry: '+$('f-t').value,'Name: '+n,'Phone: '+p];
+ if(d)lines.push('Date: '+d);
+ if($('f-m').value.trim())lines.push('','Details: '+$('f-m').value.trim());
+ $('msg').textContent=lines.join('\n');$('done').classList.add('on');
+ $('f').reset();$('done').scrollIntoView({block:'nearest'});
+});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('cp').textContent='Copied'}catch(_){$('cp').textContent='Select the text above to copy'}});
+
+const F=['f-n','f-p','f-t','f-d','f-m'];
+const snap=()=>({st,f:Object.fromEntries(F.map(i=>[i,$(i).value]))});
+draw();
+window.claude?.hot?.snapshot?.(snap);
+const start=d=>{if(d&&d.st)st={...st,...d.st};if(d&&d.f)F.forEach(i=>{if(d.f[i]!=null)$(i).value=d.f[i]});draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

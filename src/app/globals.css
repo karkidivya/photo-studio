@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-night: #0f0608;
+  --color-wine: #2a0a10;
+  --color-sindoor: #b3122a;
+  --color-sindoor-deep: #7d0b1d;
+  --color-gold: #d9ad55;
+  --color-gold-soft: #f1d491;
+  --color-marigold: #f29f1b;
+  --color-ivory: #fbf5ec;
+  --color-ink: #2a1216;
+  --color-mute: #8a6f70;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
+  --font-deva: var(--font-deva), "Noto Serif Devanagari", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-night);
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-sindoor);
+  color: #fff;
+}
+
+/* Dhaka textile lattice, used as a thin decorative strip */
+.dhaka {
+  height: 14px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(217, 173, 85, 0.85) 6px 7px, transparent 7px 13px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgba(217, 173, 85, 0.85) 6px 7px, transparent 7px 13px),
+    linear-gradient(90deg, #7d0b1d, #b3122a 50%, #7d0b1d);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #a5772a, #f6dc98 35%, #c99a43 55%, #f9e7b3 75%, #a5772a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-gold {
+  background: linear-gradient(120deg, #c99a43, #f1d491 50%, #c99a43);
+  background-size: 200% 100%;
+  color: #2a0a10;
+}
+.btn-gold:hover {
+  background-position: 100% 0;
+}
+.btn-line {
+  border: 1px solid rgba(241, 212, 145, 0.55);
+  color: var(--color-gold-soft);
+}
+.btn-line:hover {
+  background: rgba(241, 212, 145, 0.1);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee {
+    animation: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
 }
