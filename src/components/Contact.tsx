@@ -58,14 +58,27 @@ export default function Contact() {
             Wedding dates fill up fast in Mangsir and Magh. Send us your date and we will confirm availability.
           </p>
           <dl className="mt-10 divide-y divide-ink/10 border-y border-ink/10 text-[16px]">
-            {[
-              ["Studio", site.name],
-              ["Phone", site.phone],
-              ["Address", site.address],
-            ].map(([k, v]) => (
+            {(
+              [
+                ["Studio", site.name],
+                ["Phone", site.phone, site.phoneHref],
+                ["WhatsApp", site.phone, `https://wa.me/${site.whatsapp}`],
+                ["Email", site.email, `mailto:${site.email}`],
+                ["Facebook", "facebook.com/sagarartstudio", site.facebook],
+                ["Address", site.address],
+              ] as [string, string, string?][]
+            ).map(([k, v, href]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                 <dt className="text-ink/55">{k}</dt>
-                <dd>{v}</dd>
+                <dd className="min-w-0 break-words">
+                  {href ? (
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="text-sindoor hover:underline">
+                      {v}
+                    </a>
+                  ) : (
+                    v
+                  )}
+                </dd>
               </div>
             ))}
             <div className="grid grid-cols-[7rem_1fr] gap-4 py-4">

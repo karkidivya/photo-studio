@@ -6,13 +6,15 @@ export const site = {
   tagline: "Wedding photography · Frames · Films",
   tiktok: "https://www.tiktok.com/@sagarart694",
   tiktokHandle: "@sagarart694",
-  // Sample values — replace before launch.
-  phone: "+977 98XXXXXXXX",
-  // Digits only, with country code, e.g. "9779812345678". Leave empty to show the copy-to-clipboard fallback.
-  whatsapp: "",
+  phone: "+977 984-3254838",
+  phoneHref: "tel:+9779843254838",
+  // Digits only, with country code.
+  whatsapp: "9779843254838",
+  email: "sagar694studio@gmail.com",
+  // TODO: replace with the studio's address.
   address: "Studio address, Nepal",
   // Social profiles — add the studio's links; empty ones are hidden from the floating icons.
-  facebook: "",
+  facebook: "https://www.facebook.com/sagarartstudio",
   instagram: "",
   youtube: "",
 };

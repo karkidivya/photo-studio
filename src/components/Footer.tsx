@@ -21,6 +21,9 @@ export default function Footer() {
             <a href="#wholesale" className="hover:text-gold-soft">Wholesale</a>
             <a href="#production" className="hover:text-gold-soft">Production</a>
             <a href={site.tiktok} target="_blank" rel="noopener" className="hover:text-gold-soft">TikTok</a>
+            <a href={site.facebook} target="_blank" rel="noopener" className="hover:text-gold-soft">Facebook</a>
+            <a href={site.phoneHref} className="hover:text-gold-soft">{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="break-all hover:text-gold-soft">{site.email}</a>
           </nav>
         </div>
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-gold/15 pt-6 text-[13.5px] text-ivory/45">
