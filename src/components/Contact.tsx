@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { site, whatsappLink } from "@/lib/site";
 import { Kicker, Reveal, Diya } from "./ui";
@@ -52,6 +53,7 @@ export default function Contact() {
     <section id="contact" className="bg-ivory px-5 py-24 text-ink md:px-8 md:py-32">
       <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[.9fr_1.1fr]">
         <Reveal>
+          <Image src="/brand/logo-light.png" alt="Sagar Art Studio — Capture Essence" width={844} height={488} className="mb-8 h-24 w-auto" />
           <Kicker ne="सम्पर्क" en="Contact" light />
           <h2 className="font-display text-[clamp(38px,5vw,68px)] font-medium leading-[1.02]">Tell us about your wedding, frames or film</h2>
           <p className="mt-6 max-w-[460px] text-[17px] leading-relaxed text-ink/70">
