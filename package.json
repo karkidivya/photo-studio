@@ -12,6 +12,7 @@
     "cf:deploy": "opennextjs-cloudflare build && wrangler deploy"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@opennextjs/cloudflare": "^1.21.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -19,6 +20,7 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
