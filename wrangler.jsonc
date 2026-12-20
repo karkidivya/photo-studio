@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sagar-studio",
+  // Studio's own Cloudflare account (separate from the personal account used by nepal-shop)
+  "account_id": "1ac9cc0f951b6372db281ca8463d026d",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-08-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

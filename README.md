@@ -14,7 +14,7 @@ npm run build && npm start
 
 ```bash
 npm run cf:preview   # build and run on the Workers runtime locally
-npm run cf:deploy    # build and deploy to https://sagar-studio.karkidivya5.workers.dev
+npm run cf:deploy    # build and deploy to the studio's Cloudflare account
 ```
 
 ## Where things live
