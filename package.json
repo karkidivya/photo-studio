@@ -9,13 +9,16 @@
     "lint": "eslint",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && wrangler dev",
-    "cf:deploy": "opennextjs-cloudflare build && wrangler deploy"
+    "cf:deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "db:push": "node --env-file=.dev.vars node_modules/.bin/drizzle-kit push",
+    "db:studio": "node --env-file=.dev.vars node_modules/.bin/drizzle-kit studio"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@opennextjs/cloudflare": "^1.21.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -29,6 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",

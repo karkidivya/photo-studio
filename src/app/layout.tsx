@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Noto_Serif_Devanagari } from "next/font/google";
-import SocialDock from "@/components/SocialDock";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${cormorant.variable} ${jost.variable} ${deva.variable} antialiased`}>
       <body className="min-h-full">
         {children}
-        <SocialDock />
       </body>
     </html>
   );

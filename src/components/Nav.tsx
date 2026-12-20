@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { site } from "@/lib/site";
+import { useSite } from "./site-data";
 
 const LINKS = [
   ["#weddings", "Weddings"],
@@ -14,6 +14,7 @@ const LINKS = [
 ];
 
 export default function Nav() {
+  const site = useSite();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 

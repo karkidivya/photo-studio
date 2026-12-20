@@ -3,19 +3,19 @@
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { MouseEvent } from "react";
-import { img, type PhotoKey } from "@/lib/images";
+import { usePhotos } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 
 const RIBBON = ["Bibaha", "Mangni", "Mehendi", "Haldi", "Janti", "Bratabandha", "Pasni", "Pre-wedding", "Photo frames", "Wholesale", "Music videos", "Reels"];
 
-const SERVICES: { k: PhotoKey; ne: string; t: string; d: string; href: string }[] = [
-  { k: "handsRed", ne: "विवाह फोटोग्राफी", t: "Wedding photography", d: "Every ritual from Mangni to Bidaai, photographed by a team that knows Nepali weddings.", href: "#weddings" },
-  { k: "frameWall", ne: "फोटो फ्रेम", t: "Photo framing", d: "Print and frame any photo. Choose the moulding, mat and size in our 3D studio.", href: "#frames" },
-  { k: "frameRoom", ne: "थोक बिक्री", t: "Frame wholesale", d: "Ready-made frames and moulding in bulk for shops, studios, schools and offices.", href: "#wholesale" },
-  { k: "clapper", ne: "प्रोडक्सन हाउस", t: "Production house", d: "Wedding films, music videos, ads and reels — planned, shot and edited in-house.", href: "#production" },
+const SERVICES: { ne: string; t: string; d: string; href: string }[] = [
+  { ne: "विवाह फोटोग्राफी", t: "Wedding photography", d: "Every ritual from Mangni to Bidaai, photographed by a team that knows Nepali weddings.", href: "#weddings" },
+  { ne: "फोटो फ्रेम", t: "Photo framing", d: "Print and frame any photo. Choose the moulding, mat and size in our 3D studio.", href: "#frames" },
+  { ne: "थोक बिक्री", t: "Frame wholesale", d: "Ready-made frames and moulding in bulk for shops, studios, schools and offices.", href: "#wholesale" },
+  { ne: "प्रोडक्सन हाउस", t: "Production house", d: "Wedding films, music videos, ads and reels — planned, shot and edited in-house.", href: "#production" },
 ];
 
-function TiltCard({ s, i }: { s: (typeof SERVICES)[number]; i: number }) {
+function TiltCard({ s, i, src }: { s: (typeof SERVICES)[number]; i: number; src: string }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 200, damping: 20 });
@@ -37,7 +37,7 @@ function TiltCard({ s, i }: { s: (typeof SERVICES)[number]; i: number }) {
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
         className="group relative block aspect-[3/4] overflow-hidden rounded-[4px] bg-wine"
       >
-        <Image src={img(s.k, 900)} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+        <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
         <div className="absolute inset-3 rounded-[2px] border border-gold/40" style={{ transform: "translateZ(30px)" }} />
         <div className="absolute inset-x-0 bottom-0 p-6" style={{ transform: "translateZ(50px)" }}>
@@ -51,6 +51,7 @@ function TiltCard({ s, i }: { s: (typeof SERVICES)[number]; i: number }) {
 }
 
 export default function Services() {
+  const photos = usePhotos("services");
   return (
     <>
       <div className="dhaka" />
@@ -81,7 +82,7 @@ export default function Services() {
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s, i) => (
-              <TiltCard key={s.t} s={s} i={i} />
+              <TiltCard key={s.t} s={s} i={i} src={photos[i]?.src ?? photos[0].src} />
             ))}
           </div>
         </div>

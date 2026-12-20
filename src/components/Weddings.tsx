@@ -3,19 +3,10 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { img, pexelsCeremony, type PhotoKey } from "@/lib/images";
+import { RITES } from "@/lib/slots";
+import { usePhotoMap } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 
-const RITES: { k: PhotoKey | "ceremony"; ne: string; t: string; d: string }[] = [
-  { k: "rings", ne: "मगनी", t: "Mangni", d: "The engagement: rings, tika and the first family portraits." },
-  { k: "mehendi", ne: "मेहेन्दी", t: "Mehendi", d: "Close-ups of henna, laughter and the bride's hands." },
-  { k: "marigoldField", ne: "हल्दी", t: "Haldi", d: "Turmeric, marigolds and candid colour from the morning." },
-  { k: "ceremony", ne: "घरको पूजा", t: "Puja at home", d: "Blessings and rituals with family before the big day." },
-  { k: "ritual", ne: "कन्यादान", t: "Bibaha & Kanyadan", d: "The sacred fire, the vows and every hand that gives a blessing." },
-  { k: "handsRed", ne: "सिन्दूर र पोते", t: "Sindoor & Pote", d: "The moment that seals it — framed exactly as it happened." },
-  { k: "walk", ne: "बिदाइ", t: "Bidaai", d: "The farewell: tender, emotional, unrepeatable." },
-  { k: "mandap", ne: "रिसेप्सन", t: "Reception", d: "Stage, lights, first dance and every guest who came." },
-];
 
 const DELIVER = [
   ["Edited photos", "Colour-graded, high resolution, delivered online"],
@@ -25,6 +16,7 @@ const DELIVER = [
 ];
 
 export default function Weddings() {
+  const photoFor = usePhotoMap();
   const track = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-72%"]);
@@ -59,7 +51,7 @@ export default function Weddings() {
               >
                 <div className="relative aspect-[4/5]">
                   <Image
-                    src={r.k === "ceremony" ? pexelsCeremony : img(r.k, 900)}
+                    src={photoFor(`rite-${r.id}`)?.src ?? ""}
                     alt={`${r.t} ceremony`}
                     fill
                     sizes="400px"

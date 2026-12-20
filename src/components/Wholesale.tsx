@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { img } from "@/lib/images";
+import { usePhotos } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 import { EnquiryLink } from "./enquiry";
 
@@ -19,6 +19,7 @@ const SUPPLY = [
 const WHO = ["Retail & gift shops", "Photo studios", "Schools & colleges", "Offices & institutions", "Event planners", "Hotels & restaurants"];
 
 export default function Wholesale() {
+  const [back, front] = usePhotos("wholesale");
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [80, -80]);
@@ -57,12 +58,12 @@ export default function Wholesale() {
         <div className="relative h-[560px] max-sm:h-[440px]" style={{ perspective: 1200 }}>
           <motion.div style={{ y: y1, rotate: r }} className="absolute left-0 top-6 w-[62%] overflow-hidden rounded-[3px] border-[10px] border-[#c99a43] shadow-2xl">
             <div className="relative aspect-[4/5]">
-              <Image src={img("frameWall", 900)} alt="A wall of assorted photo frames" fill sizes="40vw" className="object-cover" />
+              <Image src={back.src} alt={back.title || "Photo frames"} fill sizes="40vw" className="object-cover" />
             </div>
           </motion.div>
           <motion.div style={{ y: y2 }} className="absolute bottom-0 right-0 w-[55%] overflow-hidden rounded-[3px] border-[14px] border-[#3a2114] shadow-2xl">
             <div className="relative aspect-[4/5] border-[10px] border-[#efe3cb]">
-              <Image src={img("polaroids", 900)} alt="Printed photos ready to frame" fill sizes="35vw" className="object-cover" />
+              <Image src={front.src} alt={front.title || "Printed photos ready to frame"} fill sizes="35vw" className="object-cover" />
             </div>
           </motion.div>
         </div>

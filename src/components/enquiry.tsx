@@ -2,8 +2,9 @@
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 
-export const TYPES = ["Wedding photography", "Photo framing", "Wholesale frames", "Production project"] as const;
-export type EnquiryType = (typeof TYPES)[number];
+import { TYPES, type EnquiryType } from "@/lib/enquiry-types";
+
+export { TYPES, type EnquiryType };
 
 type Ctx = {
   type: EnquiryType;

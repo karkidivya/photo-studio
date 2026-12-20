@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
+import { useSite } from "./site-data";
 
 const I = {
   tiktok: <path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.3 7.3 0 0 1-4-1.2v6.3a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V3h3.1Z" />,
@@ -20,6 +20,7 @@ const I = {
 type Item = { label: string; href: string; icon: ReactNode; bg: string; external: boolean };
 
 export default function SocialDock() {
+  const site = useSite();
   const items: Item[] = [
     {
       label: "Chat on WhatsApp",
@@ -28,7 +29,7 @@ export default function SocialDock() {
       bg: "#25d366",
       external: !!site.whatsapp,
     },
-    { label: `Call ${site.phone}`, href: site.phoneHref, icon: I.phone, bg: "#7d0b1d", external: false },
+    ...(site.phoneHref ? [{ label: `Call ${site.phone}`, href: site.phoneHref, icon: I.phone, bg: "#7d0b1d", external: false }] : []),
     { label: `TikTok ${site.tiktokHandle}`, href: site.tiktok, icon: I.tiktok, bg: "#111", external: true },
     ...(site.instagram ? [{ label: "Instagram", href: site.instagram, icon: I.instagram, bg: "linear-gradient(45deg,#f9a13a,#e1306c 50%,#833ab4)", external: true }] : []),
     ...(site.facebook ? [{ label: "Facebook", href: site.facebook, icon: I.facebook, bg: "#1877f2", external: true }] : []),

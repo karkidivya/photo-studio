@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { site, whatsappLink } from "@/lib/site";
+import { useSite } from "./site-data";
 import { Kicker, Reveal, Diya } from "./ui";
 import { TYPES, useEnquiry, type EnquiryType } from "./enquiry";
 import { TikTokIcon } from "./Hero";
 
 export default function Contact() {
+  const site = useSite();
   const { type, setType, message, setMessage } = useEnquiry();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -15,6 +16,8 @@ export default function Contact() {
   const [venue, setVenue] = useState("");
   const [ready, setReady] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState<"idle" | "ok" | "fail">("idle");
+  const [trap, setTrap] = useState("");
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -30,10 +33,21 @@ export default function Contact() {
       message ? `Details: ${message}` : null,
     ].filter((l): l is string => typeof l === "string");
     const text = lines.join("\n");
-    const wa = whatsappLink(text);
+    // open WhatsApp first: browsers block pop-ups opened after an await
+    const wa = site.waLink(text);
     if (wa) window.open(wa, "_blank", "noopener");
     setReady(text);
     setCopied(false);
+    setSaved("idle");
+    // keep a copy in the studio's admin inbox
+    fetch("/api/enquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ type, name, phone, date, venue, message, website: trap }),
+    })
+      .then((r) => setSaved(r.ok ? "ok" : "fail"))
+      .catch(() => setSaved("fail"));
   };
 
   const copy = async () => {
@@ -66,10 +80,10 @@ export default function Contact() {
                 ["Phone", site.phone, site.phoneHref],
                 ["WhatsApp", site.phone, `https://wa.me/${site.whatsapp}`],
                 ["Email", site.email, `mailto:${site.email}`],
-                ["Facebook", "facebook.com/sagarartstudio", site.facebook],
-                ["Address", site.address],
+                ["Facebook", site.facebook.replace(/^https?:\/\/(www\.)?/, ""), site.facebook],
+                ["Address", site.address, site.mapUrl || undefined],
               ] as [string, string, string?][]
-            ).map(([k, v, href]) => (
+            ).filter(([, v]) => v).map(([k, v, href]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-4">
                 <dt className="text-ink/55">{k}</dt>
                 <dd className="min-w-0 break-words">
@@ -141,6 +155,17 @@ export default function Contact() {
                 />
               </label>
             </div>
+            {/* spam trap: hidden from people, bots fill it in */}
+            <input
+              id="c-website"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={trap}
+              onChange={(e) => setTrap(e.target.value)}
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              aria-hidden="true"
+            />
             <button type="submit" className="btn btn-dark mt-6">
               {site.whatsapp ? "Send on WhatsApp" : "Prepare my enquiry"}
             </button>
@@ -148,6 +173,7 @@ export default function Contact() {
             {ready && (
               <div role="status" className="mt-6 rounded-[4px] border border-gold/40 bg-ivory p-5">
                 <p className="font-medium">{site.whatsapp ? "WhatsApp opened with your message." : "Your enquiry is ready — copy it and send it to us on WhatsApp, Viber or TikTok."}</p>
+                {saved === "ok" && <p className="mt-1 text-[14.5px] text-ink/70">We have also received a copy and will get back to you soon.</p>}
                 <pre className="mt-3 whitespace-pre-wrap font-sans text-[15px] text-ink/80">{ready}</pre>
                 <button type="button" onClick={copy} className="btn btn-line mt-4 !border-sindoor/50 !text-sindoor">
                   {copied ? "Copied" : "Copy enquiry"}

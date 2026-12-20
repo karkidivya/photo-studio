@@ -1,29 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { ids, img, tex, type PhotoKey } from "@/lib/images";
+import { usePhotos } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 import LazyCanvas from "./three/LazyCanvas";
 import RingScene from "./three/RingScene";
 
 
 
-const PHOTOS: { k: PhotoKey; t: string }[] = [
-  { k: "bride", t: "Bridal portrait" },
-  { k: "handsRed", t: "Sindoor and bangles" },
-  { k: "mehendi", t: "Mehendi" },
-  { k: "ritual", t: "Kanyadan" },
-  { k: "mandap", t: "Reception stage" },
-  { k: "saree", t: "Studio portrait" },
-  { k: "rings", t: "Mangni rings" },
-  { k: "boudha", t: "Boudhanath, Kathmandu" },
-  { k: "couple", t: "Pre-wedding" },
-  { k: "peaks", t: "Himalayan sunset" },
-];
 
 export default function Gallery() {
+  const PHOTOS = usePhotos("gallery");
   const section = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end start"] });
   const spinRef = useRef(0);
@@ -32,7 +21,7 @@ export default function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
 
   const progress = useCallback(() => scrollYProgress.get(), [scrollYProgress]);
-  const urls = PHOTOS.map((p) => tex(ids[p.k], 640));
+  const urls = useMemo(() => PHOTOS.map((p) => p.tex), [PHOTOS]);
 
   const down = (e: PointerEvent) => {
     drag.current = { x: e.clientX, on: true };
@@ -59,7 +48,7 @@ export default function Gallery() {
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [open]);
+  }, [open, PHOTOS.length]);
 
   return (
     <section id="gallery" ref={section} className="relative overflow-hidden bg-night py-24 md:py-32">
@@ -98,7 +87,7 @@ export default function Gallery() {
             onClick={() => setOpen(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={PHOTOS[open].t}
+            aria-label={PHOTOS[open].title || "Photo"}
           >
             <motion.figure
               key={open}
@@ -108,10 +97,10 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-gold/40">
-                <Image src={img(PHOTOS[open].k, 1600)} alt={PHOTOS[open].t} fill sizes="880px" className="object-contain" />
+                <Image src={PHOTOS[open].src} alt={PHOTOS[open].title} fill sizes="880px" className="object-contain" />
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-4 text-ivory/80">
-                <span className="font-display text-[24px]">{PHOTOS[open].t}</span>
+                <span className="font-display text-[24px]">{PHOTOS[open].title}</span>
                 <span className="flex gap-2">
                   <button className="btn btn-line !min-h-[44px]" onClick={() => setOpen((open + PHOTOS.length - 1) % PHOTOS.length)} aria-label="Previous photo">
                     ←

@@ -3,13 +3,11 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { img, type PhotoKey } from "@/lib/images";
-import { site } from "@/lib/site";
+import { usePhotos, useSite } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 import { EnquiryLink } from "./enquiry";
 import { TikTokIcon } from "./Hero";
 
-const STRIP: PhotoKey[] = ["bouquet", "mandap", "himalaya", "walk", "camera", "saree", "boudha", "projector", "couple", "clapper", "peaks", "sareeTwo"];
 
 const WORK = [
   ["Wedding films", "Cinematic highlights and full ceremony films, with drone and multi-camera coverage."],
@@ -25,19 +23,21 @@ const STEPS = [
   ["Deliver", "Sized for TV, YouTube, TikTok and Reels"],
 ];
 
-function Frame({ k }: { k: PhotoKey }) {
+function Frame({ src }: { src: string }) {
   return (
     <div className="relative flex-none bg-[#0b0405] px-2 py-6">
       <div className="absolute inset-x-0 top-1.5 h-3 bg-[repeating-linear-gradient(90deg,transparent_0_10px,#2a1418_10px_22px)]" />
       <div className="absolute inset-x-0 bottom-1.5 h-3 bg-[repeating-linear-gradient(90deg,transparent_0_10px,#2a1418_10px_22px)]" />
       <div className="relative h-[200px] w-[300px] overflow-hidden md:h-[240px] md:w-[360px]">
-        <Image src={img(k, 720)} alt="" fill sizes="360px" className="object-cover" />
+        <Image src={src} alt="" fill sizes="360px" className="object-cover" />
       </div>
     </div>
   );
 }
 
 export default function Production() {
+  const site = useSite();
+  const STRIP = usePhotos("production").map((p) => p.src);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const a = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
@@ -63,12 +63,12 @@ export default function Production() {
       <div className="mt-16 -rotate-2 space-y-3" aria-hidden="true">
         <motion.div style={{ x: a }} className="flex w-max gap-0">
           {STRIP.map((k, i) => (
-            <Frame key={i} k={k} />
+            <Frame key={i} src={k} />
           ))}
         </motion.div>
         <motion.div style={{ x: b }} className="flex w-max gap-0 opacity-70">
           {[...STRIP].reverse().map((k, i) => (
-            <Frame key={i} k={k} />
+            <Frame key={i} src={k} />
           ))}
         </motion.div>
       </div>

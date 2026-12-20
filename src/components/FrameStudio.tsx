@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { ids, img, tex, type PhotoKey } from "@/lib/images";
+import { usePhotos } from "./site-data";
 import { Kicker, Reveal } from "./ui";
 import LazyCanvas from "./three/LazyCanvas";
 import StudioScene, { type StudioState } from "./three/StudioScene";
 import { MOULDINGS } from "./three/Frame3D";
 import { useEnquiry } from "./enquiry";
 
-const PHOTOS: PhotoKey[] = ["bride", "handsRed", "saree", "boudha", "couple", "himalaya"];
 const MATS: { n: string; c: string | null }[] = [
   { n: "No mat", c: null },
   { n: "White", c: "#fbf8f2" },
@@ -45,7 +44,8 @@ function Opt({ on, onClick, children }: { on: boolean; onClick: () => void; chil
 }
 
 export default function FrameStudio() {
-  const [photo, setPhoto] = useState<string>(tex(ids.bride, 1000));
+  const PHOTOS = usePhotos("studio");
+  const [photo, setPhoto] = useState<string>(PHOTOS[0].tex);
   const [upload, setUpload] = useState<string | null>(null);
   const [m, setM] = useState(0);
   const [mat, setMat] = useState(1);
@@ -108,18 +108,18 @@ export default function FrameStudio() {
             <fieldset>
               <legend className="mb-3 text-[15px] font-medium">Photo</legend>
               <div className="flex flex-wrap gap-2.5">
-                {PHOTOS.map((k) => {
-                  const u = tex(ids[k], 1000);
+                {PHOTOS.map((p, i) => {
+                  const u = p.tex;
                   return (
                     <button
-                      key={k}
+                      key={u}
                       type="button"
                       onClick={() => setPhoto(u)}
                       aria-pressed={photo === u}
-                      aria-label={`Use photo: ${k}`}
+                      aria-label={`Use photo: ${p.title || i + 1}`}
                       className={`relative h-16 w-14 overflow-hidden rounded-[3px] ring-offset-2 ring-offset-ivory transition ${photo === u ? "ring-2 ring-sindoor" : "opacity-80 hover:opacity-100"}`}
                     >
-                      <Image src={img(k, 160)} alt="" fill sizes="56px" className="object-cover" />
+                      <Image src={p.src} alt="" fill sizes="56px" className="object-cover" />
                     </button>
                   );
                 })}

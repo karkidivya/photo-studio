@@ -1,7 +1,10 @@
-import { site } from "@/lib/site";
+"use client";
+
+import { useSite } from "./site-data";
 import Image from "next/image";
 
 export default function Footer() {
+  const site = useSite();
   return (
     <footer className="bg-night">
       <div className="dhaka" />
@@ -20,7 +23,7 @@ export default function Footer() {
             <a href="#wholesale" className="hover:text-gold-soft">Wholesale</a>
             <a href="#production" className="hover:text-gold-soft">Production</a>
             <a href={site.tiktok} target="_blank" rel="noopener" className="hover:text-gold-soft">TikTok</a>
-            <a href={site.facebook} target="_blank" rel="noopener" className="hover:text-gold-soft">Facebook</a>
+            {site.facebook && <a href={site.facebook} target="_blank" rel="noopener" className="hover:text-gold-soft">Facebook</a>}
             <a href={site.phoneHref} className="hover:text-gold-soft">{site.phone}</a>
             <a href={`mailto:${site.email}`} className="break-all hover:text-gold-soft">{site.email}</a>
           </nav>

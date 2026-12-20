@@ -8,23 +8,30 @@ import Wholesale from "@/components/Wholesale";
 import Production from "@/components/Production";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import SocialDock from "@/components/SocialDock";
 import { EnquiryProvider } from "@/components/enquiry";
+import { SiteDataProvider } from "@/components/site-data";
+import { loadSite } from "@/lib/load-site";
 
-export default function Home() {
+export default async function Home() {
+  const data = await loadSite();
   return (
-    <EnquiryProvider>
-      <Nav />
-      <main>
-        <Hero />
-        <Services />
-        <Weddings />
-        <Gallery />
-        <FrameStudio />
-        <Wholesale />
-        <Production />
-        <Contact />
-      </main>
-      <Footer />
-    </EnquiryProvider>
+    <SiteDataProvider data={data}>
+      <EnquiryProvider>
+        <Nav />
+        <main>
+          <Hero />
+          <Services />
+          <Weddings />
+          <Gallery />
+          <FrameStudio />
+          <Wholesale />
+          <Production />
+          <Contact />
+        </main>
+        <Footer />
+        <SocialDock />
+      </EnquiryProvider>
+    </SiteDataProvider>
   );
 }

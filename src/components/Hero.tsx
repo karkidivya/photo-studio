@@ -3,13 +3,15 @@
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { site } from "@/lib/site";
+import { usePhotos, useSite } from "./site-data";
 
 const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 
 const words = ["Your", "wedding,", "captured", "in", "light", "and", "framed", "in", "gold."];
 
 export default function Hero() {
+  const site = useSite();
+  const heroPhotos = usePhotos("hero").map((p) => p.tex);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -22,7 +24,7 @@ export default function Hero() {
       className="relative min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_90%_at_75%_40%,#4a0f1a_0%,#22070d_45%,#0f0608_80%)]"
     >
       <div className="absolute inset-x-0 top-0 h-[60svh] lg:inset-0 lg:h-auto">
-        <HeroScene eventSource={ref} />
+        <HeroScene eventSource={ref} urls={heroPhotos} />
       </div>
       {/* legibility veil on the text side */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(15,6,8,.85)_0%,rgba(15,6,8,.45)_42%,transparent_65%)] max-lg:bg-[linear-gradient(0deg,rgba(15,6,8,.95)_0%,rgba(15,6,8,.75)_40%,transparent_55%)]" />

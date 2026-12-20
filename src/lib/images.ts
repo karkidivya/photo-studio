@@ -37,3 +37,37 @@ export const img = (k: PhotoKey, w?: number) => u(ids[k], w);
 
 export const pexelsCeremony =
   "https://images.pexels.com/photos/33656188/pexels-photo-33656188.jpeg?auto=compress&cs=tinysrgb&w=1600";
+
+/** A photo as the public site uses it: `src` for <Image>, `tex` for WebGL textures. */
+export type Photo = { src: string; tex: string; title: string };
+
+const ph = (k: PhotoKey, title: string, texW = 900): Photo => ({ src: img(k, 1600), tex: tex(ids[k], texW), title });
+
+/** Sample photos used for any section that has no uploads yet. */
+export const DEFAULT_PHOTOS: Record<string, Photo[]> = {
+  hero: [ph("bride", "Bridal portrait"), ph("handsRed", "Sindoor and bangles", 700), ph("boudha", "Boudhanath", 700), ph("mehendi", "Mehendi", 700)],
+  services: [ph("handsRed", "Wedding photography"), ph("frameWall", "Photo framing"), ph("frameRoom", "Frame wholesale"), ph("clapper", "Production house")],
+  gallery: [
+    ph("bride", "Bridal portrait", 640),
+    ph("handsRed", "Sindoor and bangles", 640),
+    ph("mehendi", "Mehendi", 640),
+    ph("ritual", "Kanyadan", 640),
+    ph("mandap", "Reception stage", 640),
+    ph("saree", "Studio portrait", 640),
+    ph("rings", "Mangni rings", 640),
+    ph("boudha", "Boudhanath, Kathmandu", 640),
+    ph("couple", "Pre-wedding", 640),
+    ph("peaks", "Himalayan sunset", 640),
+  ],
+  "rite-mangni": [ph("rings", "Mangni")],
+  "rite-mehendi": [ph("mehendi", "Mehendi")],
+  "rite-haldi": [ph("marigoldField", "Haldi")],
+  "rite-puja": [{ src: pexelsCeremony, tex: pexelsCeremony, title: "Puja at home" }],
+  "rite-bibaha": [ph("ritual", "Bibaha & Kanyadan")],
+  "rite-sindoor": [ph("handsRed", "Sindoor & Pote")],
+  "rite-bidaai": [ph("walk", "Bidaai")],
+  "rite-reception": [ph("mandap", "Reception")],
+  studio: [ph("bride", "Bride", 1000), ph("handsRed", "Hands", 1000), ph("saree", "Portrait", 1000), ph("boudha", "Boudhanath", 1000), ph("couple", "Couple", 1000), ph("himalaya", "Himalaya", 1000)],
+  wholesale: [ph("frameWall", "A wall of assorted photo frames"), ph("polaroids", "Printed photos ready to frame")],
+  production: (["bouquet", "mandap", "himalaya", "walk", "camera", "saree", "boudha", "projector", "couple", "clapper", "peaks", "sareeTwo"] as PhotoKey[]).map((k) => ph(k, "")),
+};

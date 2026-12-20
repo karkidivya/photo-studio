@@ -128,3 +128,9 @@ body {
     transform: none;
   }
 }
+
+/* admin pages are light all the way down */
+html:has(.admin-root),
+body:has(.admin-root) {
+  background: var(--color-ivory);
+}
